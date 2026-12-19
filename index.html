@@ -256,6 +256,14 @@
   .daymap{margin:18px 0 6px;text-align:center}
   .daymap img{width:100%;max-width:640px;height:auto;border-radius:18px;box-shadow:var(--shadow)}
   .daymap figcaption{margin-top:8px;font-size:14px;color:var(--sub)}
+  .rmap-wrap{max-width:1000px;margin:18px auto 0;padding:0 16px}
+  #routemap{height:560px;border-radius:18px;box-shadow:var(--shadow);z-index:0}
+  .rmap-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  .rmap-btns button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;font-size:14.5px;color:#fff;cursor:pointer;opacity:.45}
+  .rmap-btns button.on{opacity:1}
+  .rmap-note{margin:8px 2px 0;font-size:13.5px;color:var(--sub)}
+  .pin{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .pin.home{width:30px;height:30px;font-size:16px;background:#d93025 !important}
 </style>
 </head>
 <body>
@@ -303,7 +311,35 @@
       </figure>
     </div>
   </header>
-  <figure class="daymap"><img src="images/route-map.jpg" alt="도쿄 3박 4일 전체 동선 지도" loading="lazy"><figcaption>전체 동선 · 주황 1일차 · 초록 2일차 · 보라 3일차 · 노랑 4일차</figcaption></figure>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <section class="rmap-wrap" id="routemap-sec">
+    <div class="rmap-btns" id="rmapbtns"></div>
+    <div id="routemap"></div>
+    <p class="rmap-note">실제 지도 위에 장소를 올린 동선이에요. 선은 순서대로 이은 직선이라 실제 길과 달라요. 핀을 누르면 한국어·일본어 이름이 나와요. 지도 ⓒ OpenStreetMap</p>
+  </section>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+  (function(){
+    var P={"hd":["하네다공항 羽田空港",35.5494,139.7798],"hotel":["숙소 · 닌교초역 근처 人形町駅",35.6862,139.7826],"nip":["닛포리 섬유거리 日暮里繊維街",35.7262,139.7706],"asa":["아사쿠사 센소지 浅草寺",35.7148,139.7967],"uz":["우에노 동물원 上野動物園",35.7166,139.7714],"um":["우에노 미술관 国立西洋美術館",35.7154,139.7761],"ame":["아메요코 アメ横",35.7107,139.7745],"got":["고토쿠지 豪徳寺",35.649,139.6469],"fuk":["복식박물관 文化学園服飾博物館",35.6911,139.694],"mei":["메이지신궁 明治神宮",35.6764,139.6993],"tak":["하라주쿠 다케시타 거리 竹下通り",35.6716,139.7058],"nez":["네즈미술관 根津美術館",35.662,139.7172],"omo":["오모테산도 表参道",35.6654,139.7121],"kok":["황거 동어원 皇居東御苑 (오테몬 大手門)",35.6873,139.7607],"cat":["성 마리아 대성당 東京カテドラル",35.7132,139.7233],"gin":["긴자 銀座",35.6717,139.7649]};
+    var D=[{"n":1,"c":"#f08a1c","t":"1일차 5/6","r":["hd","hotel","nip","asa","hotel"]},{"n":2,"c":"#2e9e4f","t":"2일차 5/7","r":["hotel","uz","um","ame","hotel"]},{"n":3,"c":"#7b4fc9","t":"3일차 5/8","r":["hotel","got","fuk","mei","tak","nez","omo","hotel"]},{"n":4,"c":"#d9a400","t":"4일차 5/9","r":["hotel","kok","cat","gin","hotel","hd"]}];
+    var m=L.map('routemap',{scrollWheelZoom:false}).setView([35.69,139.73],11);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(m);
+    var btns=document.getElementById('rmapbtns');
+    function pin(c,txt,home){return L.divIcon({className:'',html:'<div class="pin'+(home?' home':'')+'" style="background:'+c+'">'+txt+'</div>',iconSize:home?[30,30]:[24,24],iconAnchor:home?[15,15]:[12,12]});}
+    D.forEach(function(d){
+      var g=L.layerGroup(), pts=d.r.map(function(k){return [P[k][1],P[k][2]];});
+      L.polyline(pts,{color:d.c,weight:4,opacity:.85,dashArray:'8 8'}).addTo(g);
+      var seen={},i=0;
+      d.r.forEach(function(k){ if(seen[k]) return; seen[k]=1; i++;
+        var home=k==='hotel';
+        L.marker([P[k][1],P[k][2]],{icon:pin(d.c,home?'★':i,home)}).bindPopup('<b>'+d.t+'</b><br>'+P[k][0]).addTo(g); });
+      var b=document.createElement('button'); b.textContent=d.t; b.style.background=d.c; b.className='on';
+      b.onclick=function(){ b.classList.toggle('on'); if(b.classList.contains('on')) g.addTo(m); else m.removeLayer(g); };
+      btns.appendChild(b); g.addTo(m);
+    });
+    var all=Object.keys(P).map(function(k){return [P[k][1],P[k][2]];}); m.fitBounds(all,{padding:[24,24]});
+  })();
+  </script>
 
   
   
