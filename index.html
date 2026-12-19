@@ -312,6 +312,7 @@
     </div>
   </header>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <figure class="daymap"><img src="images/route-illust.jpg" alt="도쿄 여행 동선 일러스트 지도" loading="lazy"><figcaption>도쿄 여행 동선 · 실제 위치에 맞춰 그린 일러스트</figcaption></figure>
   <section class="rmap-wrap" id="routemap-sec">
     <div class="rmap-btns" id="rmapbtns"></div>
     <div id="routemap"></div>
@@ -320,7 +321,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
   (function(){
-    var P={"hd":["하네다공항 羽田空港",35.5494,139.7798],"hotel":["숙소 · 닌교초역 근처 人形町駅",35.6862,139.7826],"nip":["닛포리 섬유거리 日暮里繊維街",35.7262,139.7706],"asa":["아사쿠사 센소지 浅草寺",35.7148,139.7967],"uz":["우에노 동물원 上野動物園",35.7166,139.7714],"um":["우에노 미술관 国立西洋美術館",35.7154,139.7761],"ame":["아메요코 アメ横",35.7107,139.7745],"got":["고토쿠지 豪徳寺",35.649,139.6469],"fuk":["복식박물관 文化学園服飾博物館",35.6911,139.694],"mei":["메이지신궁 明治神宮",35.6764,139.6993],"tak":["하라주쿠 다케시타 거리 竹下通り",35.6716,139.7058],"nez":["네즈미술관 根津美術館",35.662,139.7172],"omo":["오모테산도 表参道",35.6654,139.7121],"kok":["황거 동어원 皇居東御苑 (오테몬 大手門)",35.6873,139.7607],"cat":["성 마리아 대성당 東京カテドラル",35.7132,139.7233],"gin":["긴자 銀座",35.6717,139.7649]};
+    var P={"hd":["하네다공항 羽田空港",35.5494,139.7798],"hotel":["숙소 · 닌교초역 근처 人形町駅",35.6862,139.7826],"nip":["닛포리 섬유거리 日暮里繊維街",35.7262,139.7706],"asa":["아사쿠사 센소지 浅草寺",35.7148,139.7967],"uz":["우에노 동물원 上野動物園",35.7166,139.7714],"um":["우에노 미술관 国立西洋美術館",35.7154,139.7761],"ame":["아메요코 アメ横",35.7107,139.7745],"got":["고토쿠지 豪徳寺",35.649,139.6469],"fuk":["복식박물관 文化学園服飾博物館",35.6911,139.694],"mei":["메이지신궁 明治神宮",35.6764,139.6993],"tak":["하라주쿠 다케시타 거리 竹下通り",35.6716,139.7058],"nez":["네즈미술관 根津美術館",35.662,139.7172],"omo":["오모테산도 表参道",35.6654,139.7121],"kok":["고쿄 히가시교엔 皇居東御苑 (오테몬 大手門)",35.6873,139.7607],"cat":["성 마리아 대성당 東京カテドラル",35.7132,139.7233],"gin":["긴자 銀座",35.6717,139.7649]};
     var D=[{"n":1,"c":"#f08a1c","t":"1일차 5/6","r":["hd","hotel","nip","asa","hotel"]},{"n":2,"c":"#2e9e4f","t":"2일차 5/7","r":["hotel","uz","um","ame","hotel"]},{"n":3,"c":"#7b4fc9","t":"3일차 5/8","r":["hotel","got","fuk","mei","tak","nez","omo","hotel"]},{"n":4,"c":"#d9a400","t":"4일차 5/9","r":["hotel","kok","cat","gin","hotel","hd"]}];
     var m=L.map('routemap',{scrollWheelZoom:false}).setView([35.69,139.73],11);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(m);
@@ -352,7 +353,7 @@
           <tr><td><b>1일차 5/6(목)</b><br>도착일</td><td>하네다 도착 → 호텔 짐 맡기기 → <b>닛포리 섬유거리(日暮里繊維街)</b> 14:30–16:00 → <b>아사쿠사 센소지</b> 저녁 → 체크인</td><td>공항 직통 닌교초 · 아사쿠사 직통 4정거장 귀가</td><td>닌교초 점심 · 아사쿠사 카페 · 텐동/몬자야키</td></tr>
           <tr><td><b>2일차 5/7(금)</b><br>동물·미술</td><td>호텔 조식 → <b>우에노 동물원(上野動物園)</b> 9:30 → 점심 → <b>국립서양미술관(国立西洋美術館)</b> → 카페 → 아메요코(アメ横)(선택)</td><td>히비야선(日比谷線) 3정거장 왕복, 나머지는 도보</td><td>돈카츠 점심 · 공원 카페 · 우에노(上野) 저녁</td></tr>
           <tr><td><b>3일차 5/8(토)</b><br>고양이·복식</td><td>조식 7시 → <b>고토쿠지</b> 9:00 → <b>문화학원 복식박물관(文化学園服飾博物館)</b> 10:40 → 메이지신궁(明治神宮)·하라주쿠(原宿)·네즈미술관(根津美術館) 중 두 곳(선택)</td><td>한조몬선(半蔵門線)+세타가야선(世田谷線) · 오다큐선 · 긴자선 직통 귀가</td><td>신주쿠(新宿) 점심 · 네즈미술관 카페 · 오모테산도(表参道) 저녁</td></tr>
-          <tr><td><b>4일차 5/9(일)</b><br>미사·귀국</td><td>조식·체크아웃·짐 보관 → <b>황거 동어원(皇居東御苑)</b> → <b>12시 한국어 미사</b> → <b>긴자</b> 스시·쇼핑·카페 → 짐 찾아 공항</td><td>한조몬선 1정거장 · 택시로 성당 · 닌교초 직통 공항</td><td>긴자 스시 · 긴자 카페 · 공항 간식</td></tr>
+          <tr><td><b>4일차 5/9(일)</b><br>미사·귀국</td><td>조식·체크아웃·짐 보관 → <b>고쿄 히가시교엔(皇居東御苑)</b> → <b>12시 한국어 미사</b> → <b>긴자</b> 스시·쇼핑·카페 → 짐 찾아 공항</td><td>한조몬선 1정거장 · 택시로 성당 · 닌교초 직통 공항</td><td>긴자 스시 · 긴자 카페 · 공항 간식</td></tr>
         </tbody></table></div>
     </div>
   </section>
@@ -470,7 +471,7 @@
             <circle cx="408" cy="246" r="12" fill="var(--d4)"/><text x="408" y="252" font-size="14" text-anchor="middle" fill="#fff" stroke="none">4</text>
             <circle cx="347" cy="105" r="12" fill="var(--d4)"/><text x="347" y="111" font-size="14" text-anchor="middle" fill="#fff" stroke="none">4</text>
             <circle cx="466" cy="305" r="12" fill="var(--d4)"/><text x="466" y="311" font-size="14" text-anchor="middle" fill="#fff" stroke="none">4</text>
-            <text x="424" y="240" font-size="17">황거 동어원</text>
+            <text x="424" y="240" font-size="17">고쿄 히가시교엔</text>
             <text x="262" y="98" font-size="17">세키구치 대성당</text>
             <text x="262" y="120" font-size="13.5" opacity=".8">12시 한국어 미사</text>
             <text x="484" y="300" font-size="18">긴자</text>
@@ -496,7 +497,7 @@
         <div><span class="sw" style="background:var(--d1)"></span><p style="margin:0"><b>1일차</b> <span>하네다 → 숙소 짐 맡기기 → 닛포리 섬유거리 → 저녁 아사쿠사 → 아사쿠사선 직통 귀가</span></p></div>
         <div><span class="sw" style="background:var(--d2)"></span><p style="margin:0"><b>2일차</b> <span>호텔 조식 → 히비야선 3정거장 우에노 동물원 → 미술관 한 곳 깊게</span></p></div>
         <div><span class="sw" style="background:var(--d3)"></span><p style="margin:0"><b>3일차</b> <span>고토쿠지(아침) → 신주쿠 복식박물관 → 메이지신궁·하라주쿠·네즈미술관 선택 압축 (시부야(渋谷) 제외)</span></p></div>
-        <div><span class="sw" style="background:var(--d4)"></span><p style="margin:0"><b>4일차</b> <span>체크아웃·짐 보관 → 황거 동어원 → 12시 미사 → 긴자 → 호텔 짐 찾기 → 닌교초 직통 하네다</span></p></div>
+        <div><span class="sw" style="background:var(--d4)"></span><p style="margin:0"><b>4일차</b> <span>체크아웃·짐 보관 → 고쿄 히가시교엔 → 12시 미사 → 긴자 → 호텔 짐 찾기 → 닌교초 직통 하네다</span></p></div>
       </div>
       <p class="map-foot">위치 관계만 보여주는 그림지도예요(축척 아님). 실제 길찾기는 각 장소 옆 <b>구글지도</b> 버튼을 누르면 바로 열립니다. 붉은 ★가 숙소예요. 모든 날짜 동선이 이 호텔에서 출발해 이 호텔로 돌아와요.</p>
     </div>
@@ -525,7 +526,7 @@
           <tr><td><b>2일차</b></td><td>숙소 ⇄ 우에노</td><td>고덴마초 히비야선 <b>3정거장</b>, 우에노역 하차</td><td>약 20분</td></tr>
           <tr><td><b>3일차 아침</b></td><td>숙소 → 고토쿠지</td><td>미쓰코시마에 한조몬선 → 산겐자야 환승 세타가야선 → 미야노사카, 도보 5분</td><td>약 55분</td></tr>
           <tr><td><b>3일차 저녁</b></td><td>오모테산도 → 숙소</td><td>긴자선 <b>직통 10정거장</b>, 미쓰코시마에역 하차 도보 6분</td><td>약 30분</td></tr>
-          <tr><td><b>4일차 아침</b></td><td>숙소 → 황거 동어원</td><td>미쓰코시마에 한조몬선 <b>1정거장</b> 오테마치, 오테몬(大手門)까지 도보</td><td>약 15분</td></tr>
+          <tr><td><b>4일차 아침</b></td><td>숙소 → 고쿄 히가시교엔</td><td>미쓰코시마에 한조몬선 <b>1정거장</b> 오테마치, 오테몬(大手門)까지 도보</td><td>약 15분</td></tr>
           <tr><td><b>4일차 귀국</b></td><td>긴자 → 숙소 짐 찾기 → 하네다</td><td>긴자선 3정거장 미쓰코시마에, 짐 찾아 닌교초에서 아사쿠사선–케이큐선 <b>직통</b></td><td>약 1시간 20분</td></tr>
         </tbody>
       </table>
@@ -606,8 +607,8 @@
         <div class="tbl-scroll"><table>
           <thead><tr><th>구간</th><th>타는 법</th><th>시간</th><th>구글지도</th></tr></thead>
           <tbody>
-            <tr><td><b>숙소 → 황거 동어원</b></td><td>체크아웃하고 짐은 프런트에 보관. 도보 6분 미쓰코시마에역 <span class="line" style="--lc:#8f76d6">한조몬선</span> <b>1정거장</b> → 오테마치역 → 오테몬 입구까지 도보</td><td>약 15분</td><td><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Ningyocho+Station+Tokyo&amp;destination=Imperial+Palace+East+Gardens+Tokyo&amp;travelmode=transit">길찾기</a></td></tr>
-            <tr><td><b>황거 동어원 → 세키구치 대성당(東京カテドラル聖マリア大聖堂)</b></td><td>미사 시간(12시)에 맞추려면 <b>택시 약 20분</b>이 확실해요. 11시 10분쯤 출발하면 20분 전 도착</td><td>택시 20분</td><td><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Imperial+Palace+East+Gardens+Tokyo&amp;destination=St+Mary%27s+Cathedral+Tokyo+Sekiguchi&amp;travelmode=driving">택시 길찾기</a> <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Imperial+Palace+East+Gardens+Tokyo&amp;destination=St+Mary%27s+Cathedral+Tokyo+Sekiguchi&amp;travelmode=transit">전철 길찾기</a></td></tr>
+            <tr><td><b>숙소 → 고쿄 히가시교엔</b></td><td>체크아웃하고 짐은 프런트에 보관. 도보 6분 미쓰코시마에역 <span class="line" style="--lc:#8f76d6">한조몬선</span> <b>1정거장</b> → 오테마치역 → 오테몬 입구까지 도보</td><td>약 15분</td><td><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Ningyocho+Station+Tokyo&amp;destination=Imperial+Palace+East+Gardens+Tokyo&amp;travelmode=transit">길찾기</a></td></tr>
+            <tr><td><b>고쿄 히가시교엔 → 세키구치 대성당(東京カテドラル聖マリア大聖堂)</b></td><td>미사 시간(12시)에 맞추려면 <b>택시 약 20분</b>이 확실해요. 11시 10분쯤 출발하면 20분 전 도착</td><td>택시 20분</td><td><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Imperial+Palace+East+Gardens+Tokyo&amp;destination=St+Mary%27s+Cathedral+Tokyo+Sekiguchi&amp;travelmode=driving">택시 길찾기</a> <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Imperial+Palace+East+Gardens+Tokyo&amp;destination=St+Mary%27s+Cathedral+Tokyo+Sekiguchi&amp;travelmode=transit">전철 길찾기</a></td></tr>
             <tr><td><b>세키구치 대성당 → 긴자</b></td><td>에도가와바시역까지 도보 → <span class="line" style="--lc:#c1a470">유라쿠초선</span> 신키바 방면 7정거장 → 긴자잇초메역</td><td>약 30분</td><td><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=St+Mary%27s+Cathedral+Tokyo+Sekiguchi&amp;destination=Ginza+Tokyo&amp;travelmode=transit">길찾기</a></td></tr>
             <tr><td><b>긴자 → 숙소(짐 찾기) → 하네다공항</b></td><td>긴자역 <span class="line" style="--lc:#f39700">긴자선</span> 3정거장 → 미쓰코시마에역, 호텔에서 짐 찾기 → 닌교초역 A5 출구 <span class="line" style="--lc:#ec6e65">아사쿠사선</span> 하네다 방면 <b>직통 약 40분</b> → 하네다 제3터미널</td><td>약 1시간 20분</td><td><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Ginza+Tokyo&amp;destination=Haneda+Airport+Terminal+3&amp;travelmode=transit">길찾기</a> <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Ningyocho+Station+Tokyo&amp;destination=Haneda+Airport+Terminal+3&amp;travelmode=transit">호텔→공항</a></td></tr>
           </tbody></table></div>
@@ -1024,7 +1025,7 @@
       <div class="tl-row">
         <div class="tl-time">10:00<small>– 11:00</small></div>
         <div class="tl-body">
-          <h3>황거 동어원 산책
+          <h3>고쿄 히가시교엔 산책
             <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Imperial+Palace+East+Gardens+Tokyo">구글지도</a>
           </h3>
           <p>호텔에서 미쓰코시마에역 한조몬선으로 <b>1정거장</b>이면 오테마치역, 오테몬 입구까지 걸어 들어가요. 도심 한가운데 정원이라 아침 산책으로 좋아요. 넓으니 전부 돌지 말고 입구 가까운 구간만 1시간쯤. 휴원일이 있으니 출발 전 확인이 필요해요.</p>
@@ -1083,7 +1084,7 @@
       </div>
     </div>
     <div class="photo-strip">
-      <figure><img src="images/photo12.jpg" alt="황거 동어원의 연못과 소나무, 뒤로 보이는 도심 빌딩" loading="lazy"><figcaption>황거 동어원. 호텔에서 지하철 1정거장이라 마지막 날 아침 산책으로 딱이에요.</figcaption></figure>
+      <figure><img src="images/photo12.jpg" alt="고쿄 히가시교엔의 연못과 소나무, 뒤로 보이는 도심 빌딩" loading="lazy"><figcaption>고쿄 히가시교엔. 호텔에서 지하철 1정거장이라 마지막 날 아침 산책으로 딱이에요.</figcaption></figure>
       <figure><img src="images/photo13.jpg" alt="세키구치 대성당의 은빛 지붕과 종탑" loading="lazy"><figcaption>세키구치 대성당. 12시 한국어 주일미사가 열리는 곳이에요.</figcaption></figure>
     </div>
   </section>
@@ -1141,7 +1142,7 @@
           <tr><td><b>다케시타 거리</b></td><td>竹下通り</td><td>다케시타도리</td></tr>
           <tr><td><b>네즈미술관</b></td><td>根津美術館</td><td>네즈 비주쓰칸</td></tr>
           <tr><td><b>오모테산도</b></td><td>表参道</td><td>오모테산도</td></tr>
-          <tr><td><b>황거 동어원</b></td><td>皇居東御苑</td><td>고쿄 히가시교엔</td></tr>
+          <tr><td><b>고쿄 히가시교엔</b></td><td>皇居東御苑</td><td>고쿄 히가시교엔</td></tr>
           <tr><td><b>오테몬</b></td><td>大手門</td><td>오테몬</td></tr>
           <tr><td><b>동경 한인 성당</b></td><td>カトリック東京韓人教会</td><td>가토릭쿠 도쿄 칸진 쿄카이</td></tr>
           <tr><td><b>세키구치 대성당</b></td><td>東京カテドラル聖マリア大聖堂</td><td>도쿄 카테도라루 세이마리아 다이세이도</td></tr>
